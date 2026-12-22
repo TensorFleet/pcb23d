@@ -1,0 +1,109 @@
+Open Stream Pad  /  Value 07  /  Prototype
+https://github.com/fabPlane/open-stream-pad
+
+Open Stream Pad licenses
+
+The original scripts and firmware use the MIT license below. The project credits specify CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for hardware changes, mechanical designs, illustrations, renders, documentation and mapping tables. Credit Open Stream Pad contributors, link the license and identify your changes when sharing.
+
+- See design references for the Seeed Studio XIAO land pattern and the supplied CircuitPython build.
+- The unmodified CircuitPython runtime has its own license.
+- Earlier design credits are preserved for attribution.
+
+MIT License
+
+Copyright (c) 2026 Open Stream Pad contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Design credits
+
+Value 07 uses a Seeed Studio XIAO nRF52840 on a custom carrier. Its surface-mount lands follow the Seeed XIAO library (https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip) with a different datum and no internal test pads. See the design references and license terms.
+
+Earlier Rev B board
+
+These credits apply to a retired RP2040 revision. Only the current Value 07 design is included here.
+
+Based on RP2040 Advanced Breakout board from the GP2040-CE project located at https://github.com/OpenStickCommunity/Hardware/tree/main/Boards/GP2040-CE%20Official%20Boards/RP2040%20Advanced%20Breakout%20Board/RP2040%20Advanced%20Breakout%20Board and the RP2040 Advanced Breakout board - USB Passthrough Edition from the GP2040-CE project located at https://github.com/OpenStickCommunity/Hardware/blob/main/Boards/GP2040-CE%20Official%20Boards/RP2040%20Advanced%20Breakout%20Board/RP2040%20Advanced%20Breakout%20Board%20-%20Passthrough/README.md.
+
+Copyright 2024 TheTrain (https://github.com/TheTrainGoes)
+
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+Open Stream Pad Rev B adapts the v5.6 USB Passthrough EasyEDA board and assembly data at OpenStickCommunity/Hardware commit 99a8e6fda2ae79db1cd91e499074943843f38a6d. Our changes include a four-layer stack, new ground planes, hole types, copper and stencil adjustments, via treatment, updated LED3, new silkscreen, pin labels, native CAD and revised manufacturing files. The original designers have not endorsed this adaptation. Open Stream Pad hardware changes are licensed under CC BY 4.0.
+
+Enclosure, illustrations and documentation
+
+Copyright 2026 Open Stream Pad contributors. The additional mechanical designs, models, renders, text and mapping tables are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Preserve attribution and identify changes when sharing. Third-party names identify compatible parts only. No affiliation with Elgato, JLCPCB or OBS.
+
+
+CircuitPython
+The MIT License (MIT)
+
+Copyright (c) 2013-2025 Damien P. George
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+Unless specified otherwise (see below), the above license and copyright applies
+to all files derived from MicroPython in this repository.
+
+Individual files may include additional copyright holders and specify other licenses.
+See the comments and SPDX headers.
+
+
+Three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
