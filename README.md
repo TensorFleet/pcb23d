@@ -16,7 +16,7 @@ The web app renders in a Web Worker and never uploads your files.
 
 ## Quick start
 
-Requirements: Bun 1.4.x.
+Requirements: Bun 1.5.x.
 
 ```bash
 bun install
