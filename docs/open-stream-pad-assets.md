@@ -1,22 +1,30 @@
-# Open Stream Pad project summary
+# Open Stream Pad interactive project preview
 
-The landing page at `/team/open-stream-pad/` is an independent, static summary
-of the fabPlane Open Stream Pad project. It identifies the current host and
-links visibly to the authoritative project at
-`https://fabplane.com/team/open-stream-pad/`. No automatic navigation,
-tracking, redirects or private account integration are added.
+The page at `/team/open-stream-pad/` uses the original fabPlane project layout,
+original interactive 3D tour, local shortcut simulator, video, styles, and
+original assets. The authoritative project is
+`https://fabplane.com/team/open-stream-pad/` (also the canonical URL).
+A visible note in the hero and footer identifies this as a project preview
+hosted on pcbto3d.com. Navigation and project-file links point explicitly to
+fabplane.com, local demo controls remain interactive, and local exports do not
+send user data anywhere. No redirect, tracking script, mailing-list form,
+login form, or third-party account integration is included.
 
-Asset provenance: the original render WebPs and fabPlane brand assets are
-copied unchanged from TensorFleet/fabplane.com commit
-`d0c557565b1f1d43a02748fa75ec25998051e770`, from
+The static layout snapshot is from the live source page on 2026-12-22;
+original project assets and logos are copied unchanged from
+TensorFleet/fabplane.com `8fc569e88b9c18dcd67585613ddb2acab1e34ef3`,
 `apps/web/public/team/open-stream-pad/` and `apps/web/public/brand/`.
-The source page records the board dimensions, key count, shortcut banks,
-shared display, MCU and prototype status. Images are renders, not
-photographs of a manufactured device.
+The checksum manifest `open-stream-pad-assets.sha256` verifies every original
+copied asset; it excludes the new, local theme-toggle-only chrome script.
+The generated snapshot's project-file links point to the corresponding build
+section on the authoritative project instead of directly to GitHub. The social
+links and mailing-list form were removed; header, footer and all other content
+retain the original styling. This is not a manufactured prototype: the source
+explicitly says `File checks passed · not built yet`.
 
-The original project credits specify CC BY 4.0 for the renders:
-copyright 2026 Open Stream Pad contributors, license
-https://creativecommons.org/licenses/by/4.0/. Original project and further
+Original credits and MIT license are included in `credits.txt`; the Three.js
+license is included in `three-license.txt`. Project artwork and mechanical
+assets are CC BY 4.0, copyright 2026 Open Stream Pad contributors, license
+https://creativecommons.org/licenses/by/4.0/. Original source and further
 credits: https://fabplane.com/team/open-stream-pad/. No modifications were
-made to the copied render files. Brand assets identify the same fabPlane
-project; no third-party brand is imitated.
+made to original project assets, scripts or render files.
