@@ -47,6 +47,8 @@ interface Edge {
 /** Add the coverage of one polygon (outer ring plus optional holes) into `cov`. */
 export function fillRings(cov: CoverageMap, rings: Ring[], t: PixelTransform, weight = 1): void {
   const edges: Edge[] = [];
+  let minX = Infinity;
+  let maxX = -Infinity;
   let minY = Infinity;
   let maxY = -Infinity;
   for (const ring of rings) {
@@ -58,6 +60,8 @@ export function fillRings(cov: CoverageMap, rings: Ring[], t: PixelTransform, we
       if (ay === by) continue;
       if (ay < by) edges.push({ x0: ax, y0: ay, x1: bx, y1: by, dir: 1 });
       else edges.push({ x0: bx, y0: by, x1: ax, y1: ay, dir: -1 });
+      minX = Math.min(minX, ax, bx);
+      maxX = Math.max(maxX, ax, bx);
       minY = Math.min(minY, ay, by);
       maxY = Math.max(maxY, ay, by);
     }
@@ -66,10 +70,14 @@ export function fillRings(cov: CoverageMap, rings: Ring[], t: PixelTransform, we
   const { width, height, data } = cov;
   const yStart = Math.max(0, Math.floor(minY));
   const yEnd = Math.min(height - 1, Math.ceil(maxY));
-  if (yStart > yEnd) return;
+  const xStart = Math.max(0, Math.floor(minX));
+  const xEnd = Math.min(width - 1, Math.ceil(maxX));
+  if (yStart > yEnd || xStart > xEnd) return;
   edges.sort((a, b) => a.y0 - b.y0);
   const xs: { x: number; dir: number }[] = [];
-  const row = new Float32Array(width + 2);
+  // Scratch and merge only the clipped polygon span, not the entire texture row.
+  // Most pad and track primitives cover a tiny fraction of a large PCB.
+  const row = new Float32Array(xEnd - xStart + 1);
   const subWeight = weight / SUB;
   let nextEdge = 0;
   const active: Edge[] = [];
@@ -103,18 +111,20 @@ export function fillRings(cov: CoverageMap, rings: Ring[], t: PixelTransform, we
         touched = true;
         const ia = Math.floor(xa);
         const ib = Math.floor(xb);
+        const start = ia - xStart;
+        const end = ib - xStart;
         if (ia === ib) {
-          row[ia]! += (xb - xa) * subWeight;
+          row[start]! += (xb - xa) * subWeight;
         } else {
-          row[ia]! += (ia + 1 - xa) * subWeight;
-          for (let x = ia + 1; x < ib; x++) row[x]! += subWeight;
-          if (ib < width) row[ib]! += (xb - ib) * subWeight;
+          row[start]! += (ia + 1 - xa) * subWeight;
+          for (let x = start + 1; x < end; x++) row[x]! += subWeight;
+          if (ib < width) row[end]! += (xb - ib) * subWeight;
         }
       }
     }
     if (!touched) continue;
-    const base = py * width;
-    for (let x = 0; x < width; x++) {
+    const base = py * width + xStart;
+    for (let x = 0; x < row.length; x++) {
       const v = row[x]!;
       if (v !== 0) {
         const nv = data[base + x]! + v;
