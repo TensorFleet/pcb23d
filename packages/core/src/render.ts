@@ -132,15 +132,19 @@ export function renderMesh(mesh: Mesh, view: ViewName | ViewSpec, opts: RenderOp
   const cam = makeCamera(mesh, spec, outW / outH);
   const light = normalize(opts.light ?? [-0.45, -0.35, 1]);
 
-  const color = new Float32Array(W * H * 4);
+  // The rasterizer writes only fully opaque samples (texture alpha is a cutoff).
+  // Keep RGB precision unchanged, but represent coverage with a single byte
+  // per supersample. Partial opacity exists only after downsampling.
+  const color = new Float32Array(W * H * 3);
+  const coverage = new Uint8Array(W * H);
   const depth = new Float32Array(W * H).fill(-Infinity);
   if (opts.background && opts.background !== "transparent") {
     const [r, g, b] = opts.background;
+    coverage.fill(1);
     for (let i = 0; i < W * H; i++) {
-      color[i * 4] = r;
-      color[i * 4 + 1] = g;
-      color[i * 4 + 2] = b;
-      color[i * 4 + 3] = 255;
+      color[i * 3] = r;
+      color[i * 3 + 1] = g;
+      color[i * 3 + 2] = b;
     }
   }
 
@@ -238,16 +242,16 @@ export function renderMesh(mesh: Mesh, view: ViewName | ViewSpec, opts: RenderOp
           b = flat![2];
         }
         depth[di] = z;
-        const ci = di * 4;
+        coverage[di] = 1;
+        const ci = di * 3;
         color[ci] = r * shade;
         color[ci + 1] = g * shade;
         color[ci + 2] = b * shade;
-        color[ci + 3] = 255;
       }
     }
   }
 
-  return downsample(color, W, H, ss);
+  return downsample(color, coverage, W, H, ss);
 }
 
 const sample: [number, number, number, number] = [0, 0, 0, 0];
@@ -277,7 +281,7 @@ function sampleBilinear(tex: Texture, u: number, v: number): [number, number, nu
   return sample;
 }
 
-function downsample(color: Float32Array, W: number, H: number, ss: number): RgbaImage {
+function downsample(color: Float32Array, coverage: Uint8Array, W: number, H: number, ss: number): RgbaImage {
   const outW = W / ss;
   const outH = H / ss;
   const out = new Uint8ClampedArray(outW * outH * 4);
@@ -286,9 +290,10 @@ function downsample(color: Float32Array, W: number, H: number, ss: number): Rgba
     for (let x = 0; x < outW; x++) {
       let r = 0, g = 0, b = 0, a = 0;
       for (let dy = 0; dy < ss; dy++) {
-        let i = ((y * ss + dy) * W + x * ss) * 4;
-        for (let dx = 0; dx < ss; dx++, i += 4) {
-          const alpha = color[i + 3]! / 255;
+        let di = (y * ss + dy) * W + x * ss;
+        let i = di * 3;
+        for (let dx = 0; dx < ss; dx++, di++, i += 3) {
+          const alpha = coverage[di]!;
           r += color[i]! * alpha;
           g += color[i + 1]! * alpha;
           b += color[i + 2]! * alpha;
