@@ -37,7 +37,9 @@ jobs:
   binaries:
     # Cross-compiled binaries for every push to main and every PR, kept a week for testing.
     runs-on: ubuntu-latest
-    needs: verify
+    # Independent build from the same checkout; no output from verify is needed.
+    # Both jobs must succeed for the workflow to pass. These are CI artifacts,
+    # not published releases (release.yml retains its own verification).
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
