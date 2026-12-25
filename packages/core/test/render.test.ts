@@ -4,6 +4,7 @@ import { encodePng, parseBackground, pickBoardPath, renderPcbSync, VIEWS } from 
 import { parseBoard } from "../src/kicad/board";
 import { buildScene } from "../src/index";
 import { renderMesh } from "../src/render";
+import type { Mesh } from "../src/mesh";
 
 const fixture = (name: string) => Bun.file(new URL(`./fixtures/${name}`, import.meta.url)).text();
 
@@ -61,6 +62,44 @@ describe("renderPcb", () => {
         if (Math.abs(a - b) > 64) diff++;
       }
     expect(diff).toBeLessThan(64 * 48 * 0.02);
+  });
+});
+
+describe("binary supersample coverage", () => {
+  const triangle = (alpha: number): Mesh => ({
+    tris: new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 0, 0, 1, 0, 0, 1]),
+    material: new Uint16Array([0]),
+    materials: [
+      { kind: "texture", texture: { width: 1, height: 1, data: new Uint8ClampedArray([210, 60, 30, alpha]) } },
+    ],
+    count: 1,
+    bounds: { min: [-1, -1, 0], max: [1, 1, 0] },
+  });
+
+  test("texture alpha is a cutoff rather than fractional opacity", () => {
+    const opts = { width: 17, height: 17, supersample: 1, light: [0, 0, 1] as [number, number, number] };
+    const transparent = renderMesh(triangle(127), VIEWS.top, opts).data;
+    expect(transparent.every((byte) => byte === 0)).toBe(true);
+    const visible = renderMesh(triangle(128), VIEWS.top, opts).data;
+    expect(visible.some((byte, i) => i % 4 === 3 && byte === 255)).toBe(true);
+    expect(visible.every((byte, i) => i % 4 !== 3 || byte === 0 || byte === 255)).toBe(true);
+  });
+
+  test("supersampling preserves straight RGB at partial alpha and fills opaque background", () => {
+    const opts = { width: 17, height: 17, supersample: 3, light: [0, 0, 1] as [number, number, number] };
+    const transparent = renderMesh(triangle(255), VIEWS.top, opts).data;
+    let mixed = 0;
+    for (let i = 0; i < transparent.length; i += 4) {
+      const alpha = transparent[i + 3]!;
+      if (alpha > 0 && alpha < 255) {
+        expect([...transparent.subarray(i, i + 3)]).toEqual([210, 60, 30]);
+        mixed++;
+      }
+    }
+    expect(mixed).toBeGreaterThan(0);
+    const background = renderMesh(triangle(255), VIEWS.top, { ...opts, background: [10, 20, 30] }).data;
+    expect(background.every((byte, i) => i % 4 !== 3 || byte === 255)).toBe(true);
+    expect([...background.subarray(0, 4)]).toEqual([10, 20, 30, 255]);
   });
 });
 
